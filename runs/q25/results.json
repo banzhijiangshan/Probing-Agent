@@ -1,0 +1,448 @@
+{
+ "0.65": {
+  "bundled": 8978,
+  "bundled_actions": 16037,
+  "bundled_cost": 5807.112499999987,
+  "filter": 8937,
+  "filter_actions": 17230,
+  "filter_cost": 5798.2862499999865,
+  "fused": 6207,
+  "fused_actions": 11592,
+  "fused_cost": 4716.494999999994,
+  "hard": 8847,
+  "hard_actions": 16587,
+  "hard_cost": 5674.9106249999895,
+  "n": 11592,
+  "retain": 6304,
+  "retain_actions": 23184,
+  "retain_cost": 6940.7099999999755,
+  "soft": 8985,
+  "soft_actions": 17003,
+  "soft_cost": 5754.730624999989,
+  "vs_bundled": [
+   -0.448,
+   0.6
+  ],
+  "vs_filter": [
+   -0.034,
+   0.819
+  ],
+  "vs_fused": [
+   22.884,
+   24.993
+  ],
+  "vs_hard": [
+   0.701,
+   1.679
+  ],
+  "vs_retain": [
+   21.942,
+   24.37
+  ]
+ },
+ "0.75": {
+  "bundled": 8711,
+  "bundled_actions": 17093,
+  "bundled_cost": 6143.266874999987,
+  "filter": 11232,
+  "filter_actions": 22896,
+  "filter_cost": 7425.314999999987,
+  "filter_rescue": 5094,
+  "fused": 6196,
+  "fused_actions": 16700,
+  "fused_cost": 6230.222499999992,
+  "hard": 11227,
+  "hard_actions": 22894,
+  "hard_cost": 7425.361249999988,
+  "hard_rescue": 5093,
+  "n": 11448,
+  "retain": 11232,
+  "retain_actions": 22896,
+  "retain_cost": 7425.314999999987,
+  "retain_rescue": 5094,
+  "soft": 11231,
+  "soft_actions": 22895,
+  "soft_cost": 7425.2306249999865,
+  "soft_rescue": 5094,
+  "vs_bundled": [
+   21.243,
+   22.733
+  ],
+  "vs_filter": [
+   -0.027,
+   0.0
+  ],
+  "vs_fused": [
+   43.116,
+   44.832
+  ],
+  "vs_hard": [
+   0.009,
+   0.07
+  ],
+  "vs_retain": [
+   -0.026,
+   0.0
+  ]
+ },
+ "all": {
+  "bundled": 17689,
+  "bundled_actions": 33130,
+  "bundled_cost": 11950.379375000037,
+  "filter": 20169,
+  "filter_actions": 40126,
+  "filter_cost": 13223.601250000038,
+  "filter_rescue": 5094,
+  "fused": 12403,
+  "fused_actions": 28292,
+  "fused_cost": 10946.717500000123,
+  "hard": 20074,
+  "hard_actions": 39481,
+  "hard_cost": 13100.271875000039,
+  "hard_rescue": 5093,
+  "n": 23040,
+  "retain": 17536,
+  "retain_actions": 46080,
+  "retain_cost": 14366.024999999972,
+  "retain_rescue": 5094,
+  "soft": 20216,
+  "soft_actions": 39898,
+  "soft_cost": 13179.961250000033,
+  "soft_rescue": 5094,
+  "vs_bundled": [
+   10.464,
+   11.489
+  ],
+  "vs_filter": [
+   -0.022,
+   0.43
+  ],
+  "vs_fused": [
+   33.138,
+   34.683
+  ],
+  "vs_hard": [
+   0.356,
+   0.864
+  ],
+  "vs_retain": [
+   10.872,
+   12.365
+  ]
+ },
+ "clean": {
+  "bundled": 9604,
+  "bundled_actions": 16743,
+  "bundled_cost": 5918.373749999989,
+  "filter": 10546,
+  "filter_actions": 20109,
+  "filter_cost": 6609.661874999986,
+  "filter_rescue": 2553,
+  "fused": 6422,
+  "fused_actions": 14035,
+  "fused_cost": 5440.128124999993,
+  "hard": 10494,
+  "hard_actions": 19841,
+  "hard_cost": 6558.239374999987,
+  "hard_rescue": 2553,
+  "n": 11520,
+  "retain": 8967,
+  "retain_actions": 23040,
+  "retain_cost": 7172.047499999982,
+  "retain_rescue": 2553,
+  "soft": 10557,
+  "soft_actions": 20006,
+  "soft_cost": 6589.898749999986,
+  "soft_rescue": 2553,
+  "vs_bundled": [
+   7.752,
+   8.793
+  ],
+  "vs_filter": [
+   -0.208,
+   0.391
+  ],
+  "vs_fused": [
+   35.191,
+   36.606
+  ],
+  "vs_hard": [
+   0.26,
+   0.842
+  ],
+  "vs_retain": [
+   13.212,
+   14.401
+  ]
+ },
+ "early": {
+  "bundled": 4785,
+  "bundled_actions": 9729,
+  "bundled_cost": 3605.761249999998,
+  "filter": 5810,
+  "filter_actions": 11926,
+  "filter_cost": 3948.8537499999957,
+  "filter_rescue": 1552,
+  "fused": 3785,
+  "fused_actions": 8481,
+  "fused_cost": 3282.0393749999953,
+  "hard": 5727,
+  "hard_actions": 11732,
+  "hard_cost": 3911.737499999996,
+  "hard_rescue": 1551,
+  "n": 6912,
+  "retain": 5178,
+  "retain_actions": 13824,
+  "retain_cost": 4313.032499999994,
+  "retain_rescue": 1552,
+  "soft": 5822,
+  "soft_actions": 11880,
+  "soft_cost": 3940.1349999999966,
+  "soft_rescue": 1552,
+  "vs_bundled": [
+   14.019,
+   15.972
+  ],
+  "vs_filter": [
+   -0.174,
+   0.535
+  ],
+  "vs_fused": [
+   27.821,
+   31.091
+  ],
+  "vs_hard": [
+   0.897,
+   1.866
+  ],
+  "vs_retain": [
+   8.03,
+   10.59
+  ]
+ },
+ "later": {
+  "bundled": 12904,
+  "bundled_actions": 23401,
+  "bundled_cost": 8344.618125000005,
+  "filter": 14359,
+  "filter_actions": 28200,
+  "filter_cost": 9274.747500000003,
+  "filter_rescue": 3542,
+  "fused": 8618,
+  "fused_actions": 19811,
+  "fused_cost": 7664.67812500003,
+  "hard": 14347,
+  "hard_actions": 27749,
+  "hard_cost": 9188.53437500001,
+  "hard_rescue": 3542,
+  "n": 16128,
+  "retain": 12358,
+  "retain_actions": 32256,
+  "retain_cost": 10052.992499999977,
+  "retain_rescue": 3542,
+  "soft": 14394,
+  "soft_actions": 28018,
+  "soft_cost": 9239.826250000004,
+  "soft_rescue": 3542,
+  "vs_bundled": [
+   8.668,
+   9.766
+  ],
+  "vs_filter": [
+   -0.025,
+   0.453
+  ],
+  "vs_fused": [
+   34.679,
+   36.861
+  ],
+  "vs_hard": [
+   0.031,
+   0.552
+  ],
+  "vs_retain": [
+   11.731,
+   13.554
+  ]
+ },
+ "noisy": {
+  "bundled": 8085,
+  "bundled_actions": 16387,
+  "bundled_cost": 6032.005624999985,
+  "filter": 9623,
+  "filter_actions": 20017,
+  "filter_cost": 6613.939374999986,
+  "filter_rescue": 2541,
+  "fused": 5981,
+  "fused_actions": 14257,
+  "fused_cost": 5506.589374999992,
+  "hard": 9580,
+  "hard_actions": 19640,
+  "hard_cost": 6542.0324999999875,
+  "hard_rescue": 2540,
+  "n": 11520,
+  "retain": 8569,
+  "retain_actions": 23040,
+  "retain_cost": 7193.977499999979,
+  "retain_rescue": 2541,
+  "soft": 9659,
+  "soft_actions": 19892,
+  "soft_cost": 6590.062499999987,
+  "soft_rescue": 2541,
+  "vs_bundled": [
+   12.925,
+   14.34
+  ],
+  "vs_filter": [
+   -0.026,
+   0.642
+  ],
+  "vs_fused": [
+   30.495,
+   33.385
+  ],
+  "vs_hard": [
+   0.33,
+   1.042
+  ],
+  "vs_retain": [
+   8.255,
+   10.712
+  ]
+ },
+ "persistent": {
+  "bundled": 6346,
+  "bundled_actions": 11224,
+  "bundled_cost": 3966.1756249999976,
+  "filter": 6951,
+  "filter_actions": 13414,
+  "filter_cost": 4433.131249999994,
+  "filter_rescue": 1871,
+  "fused": 3748,
+  "fused_actions": 9618,
+  "fused_cost": 3704.988749999994,
+  "hard": 6911,
+  "hard_actions": 13337,
+  "hard_cost": 4418.464374999995,
+  "hard_rescue": 1871,
+  "n": 7680,
+  "retain": 5676,
+  "retain_actions": 15360,
+  "retain_cost": 4806.519999999991,
+  "retain_rescue": 1871,
+  "soft": 6970,
+  "soft_actions": 13379,
+  "soft_cost": 4426.415624999994,
+  "soft_rescue": 1871,
+  "vs_bundled": [
+   7.513,
+   8.776
+  ],
+  "vs_filter": [
+   0.013,
+   0.508
+  ],
+  "vs_fused": [
+   40.365,
+   43.646
+  ],
+  "vs_hard": [
+   0.456,
+   1.068
+  ],
+  "vs_retain": [
+   15.508,
+   18.151
+  ]
+ },
+ "random": {
+  "bundled": 4993,
+  "bundled_actions": 10710,
+  "bundled_cost": 4029.695624999996,
+  "filter": 6265,
+  "filter_actions": 13370,
+  "filter_cost": 4372.551249999994,
+  "filter_rescue": 1378,
+  "fused": 4921,
+  "fused_actions": 9054,
+  "fused_cost": 3536.1412499999947,
+  "hard": 6326,
+  "hard_actions": 12938,
+  "hard_cost": 4289.983749999994,
+  "hard_rescue": 1378,
+  "n": 7680,
+  "retain": 6218,
+  "retain_actions": 15360,
+  "retain_cost": 4754.3824999999915,
+  "retain_rescue": 1378,
+  "soft": 6278,
+  "soft_actions": 13220,
+  "soft_cost": 4343.877499999993,
+  "soft_rescue": 1378,
+  "vs_bundled": [
+   15.833,
+   17.721
+  ],
+  "vs_filter": [
+   -0.365,
+   0.69
+  ],
+  "vs_fused": [
+   16.289,
+   19.206
+  ],
+  "vs_hard": [
+   -1.224,
+   -0.013
+  ],
+  "vs_retain": [
+   -0.339,
+   1.875
+  ]
+ },
+ "reversal": {
+  "bundled": 6350,
+  "bundled_actions": 11196,
+  "bundled_cost": 3954.508124999997,
+  "filter": 6953,
+  "filter_actions": 13342,
+  "filter_cost": 4417.918749999995,
+  "filter_rescue": 1845,
+  "fused": 3734,
+  "fused_actions": 9620,
+  "fused_cost": 3705.5874999999955,
+  "hard": 6837,
+  "hard_actions": 13206,
+  "hard_cost": 4391.823749999995,
+  "hard_rescue": 1844,
+  "n": 7680,
+  "retain": 5642,
+  "retain_actions": 15360,
+  "retain_cost": 4805.12249999999,
+  "retain_rescue": 1845,
+  "soft": 6968,
+  "soft_actions": 13299,
+  "soft_cost": 4409.668124999995,
+  "soft_rescue": 1845,
+  "vs_bundled": [
+   7.344,
+   8.633
+  ],
+  "vs_filter": [
+   -0.091,
+   0.469
+  ],
+  "vs_fused": [
+   41.25,
+   42.904
+  ],
+  "vs_hard": [
+   1.367,
+   2.044
+  ],
+  "vs_retain": [
+   16.185,
+   18.346
+  ]
+ }
+}

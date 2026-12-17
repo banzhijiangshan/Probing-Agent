@@ -1,8 +1,8 @@
-# Probing-Agent · V9.2
+# Probing-Agent · V10.1
 
-保存 `v9`、`v91`、`v92` 三代切换判断、矛盾复核和两个小型分类器的训练代码与参数。查看[机制实验](docs/V92-MECHANISM-AND-CONFLICTS.md)。
+动作选择综合持续、随机、反转三类机制分数，在留存失败时按预算回退。查看[策略说明与对照](docs/V10-DECISIONS-AND-AUDIT.md)。用 `python3 -m runs.q25.replay` 复算 23,040 个模拟窗口。
 
-[Probing-New](https://github.com/banzhijiangshan/Probing-New) 负责采集和查询。独立入口 `python3 -m agent` 运行冻结的基础策略。研究版使用对应版本的 Python 模块，需按该版本的数据契约接入。本页快速开始命令克隆默认分支，复现此快照时请在克隆后执行 `git switch codex/v9.2`。
+[Probing-New](https://github.com/banzhijiangshan/Probing-New) 负责采集和查询。独立入口 `python3 -m agent` 运行冻结的基础策略。研究版使用对应版本的 Python 模块，需按该版本的数据契约接入。本页快速开始命令克隆默认分支，复现此快照时请在克隆后执行 `git switch codex/v10.1`。
 
 ## 快速开始
 
@@ -90,6 +90,7 @@ cat "$out/report.md"
 
 | 分支 | 入口 | 重点 |
 | --- | --- | --- |
+| [codex/v10.1](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/v10.1) | [V10.1](agent_research/v10/) | 按机制不确定性规划首查、留存失败回退与可判定性审计 |
 | [codex/v9.2](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/v9.2) | [V9.2](agent_research/v92/) | 持续、随机和反转失效的估计，矛盾证据复核 |
 | [codex/v8](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/v8) | [V8](agent_research/v8/) | 在线可靠性跟踪、常驻 SQL 和跨窗口观测 |
 | [codex/v6](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/v6) | [V6](agent_research/v6/) | 带时限和扰动预算的主动调查、有限留存、后续复核 |
