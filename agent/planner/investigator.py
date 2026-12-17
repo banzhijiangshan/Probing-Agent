@@ -189,6 +189,10 @@ def investigate(observer,question="检查训练状态",budget=6,model=None,stall
         except (ValueError,KeyError,IndexError,TypeError,OSError,RuntimeError):
             missing["planner"]="model_error"
     queue=list(dict.fromkeys([query,"pulse","steps","memory","flight","console","profile"]))
+    available=getattr(observer,"available_actions",None)
+    if available is not None:
+        missing.update({k:"table_unavailable" for k in queue if k not in available})
+        queue=[k for k in queue if k in available]
     first=number(observer.now())
     used=[]
     invalid=False

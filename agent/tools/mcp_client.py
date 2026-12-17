@@ -14,6 +14,8 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 class MCPClient:
+    approved_skills=frozenset({"health_overview"})
+
     def __init__(self, url, timeout=15, token=None):
         parts = urlsplit(url)
         if parts.scheme not in ("http", "https") or not parts.hostname or parts.username:
@@ -66,7 +68,7 @@ class MCPClient:
     def call(self, name, **arguments):
         if name not in READ or name not in self.tools:
             raise ValueError("tool unavailable: "+name)
-        if name in ("run_skill","plan_skill") and arguments.get("skill_id")!="health_overview":
+        if name in ("run_skill","plan_skill") and arguments.get("skill_id") not in self.approved_skills:
             raise ValueError("unapproved skill")
         self.trace.append(dict(tool=name,arguments=arguments))
         r = self.rpc("tools/call", dict(name=name, arguments=arguments))

@@ -31,11 +31,12 @@ class Snapshot:
 
 
 class LiveSignals:
+    client_type=MCPClient
     def __init__(self, url, expected):
         if type(expected) is not int or not 1 <= expected <= 4096:
             raise ValueError("expected rank count")
         self.expected=expected
-        self.client=MCPClient(url, CONF["timeout_s"], os.getenv("PROBING_MCP_TOKEN"))
+        self.client=self.client_type(url, CONF["timeout_s"], os.getenv("PROBING_MCP_TOKEN"))
         self.identity=None
     def __enter__(self):
         self.client.__enter__()
