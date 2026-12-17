@@ -1,0 +1,532 @@
+{
+  "recovery": [
+    [
+      "expired",
+      [
+        90.72145199752413,
+        89.19338999839965
+      ],
+      "observer_exposure",
+      0
+    ],
+    [
+      "clean",
+      [
+        0.0,
+        0.0
+      ],
+      "quiet",
+      0
+    ],
+    [
+      "disconnect",
+      [
+        40.65474000526592,
+        40.485238991095684
+      ],
+      "observer_exposure",
+      0
+    ],
+    [
+      "clean",
+      [
+        0.0,
+        0.0
+      ],
+      "quiet",
+      0
+    ],
+    [
+      "exception",
+      [
+        40.4027079930529,
+        40.15274599078111
+      ],
+      "observer_exposure",
+      0
+    ],
+    [
+      "clean",
+      [
+        0.0,
+        0.0
+      ],
+      "quiet",
+      0
+    ]
+  ],
+  "final_recovery": [
+    [
+      "expired",
+      [
+        90.28446600132156,
+        89.14208700298332
+      ],
+      "observer_exposure",
+      0
+    ],
+    [
+      "clean",
+      [
+        0.0,
+        0.0
+      ],
+      "quiet",
+      0
+    ],
+    [
+      "disconnect",
+      [
+        40.64372800348792,
+        40.47225700924173
+      ],
+      "observer_exposure",
+      0
+    ],
+    [
+      "clean",
+      [
+        0.0,
+        0.0
+      ],
+      "quiet",
+      0
+    ],
+    [
+      "exception",
+      [
+        40.56551899702754,
+        40.17998499330133
+      ],
+      "observer_exposure",
+      0
+    ],
+    [
+      "clean",
+      [
+        0.0,
+        0.0
+      ],
+      "quiet",
+      0
+    ]
+  ],
+  "q32": {
+    "jobs": [
+      {
+        "counts": {
+          "queries": 16,
+          "skipped": 3,
+          "triggered": 7,
+          "excluded": 7,
+          "unresolved": 4,
+          "correct": 2,
+          "resolved_no_hint": 1
+        },
+        "hints": [
+          [
+            5,
+            "fetch"
+          ],
+          [
+            6,
+            "compute"
+          ]
+        ],
+        "statuses": [
+          "sufficient",
+          "sufficient",
+          "timeout",
+          "timeout",
+          "timeout",
+          "corroborated",
+          "corroborated",
+          "conflicting",
+          "inconclusive",
+          "no_actionable_gap"
+        ],
+        "observer_ms": [
+          544.7576040023705,
+          545.7049010001356,
+          548.8250839989632,
+          344.4996869948227,
+          184.86147999647073,
+          251.0591540049063,
+          392.8661749960156
+        ],
+        "elapsed_ms": [
+          554.3003369966755,
+          563.7806680024369,
+          557.8729630069574,
+          349.23367299779784,
+          192.64948899217416,
+          256.77614800224546,
+          397.44953998888377
+        ]
+      },
+      {
+        "counts": {
+          "queries": 18,
+          "skipped": 3,
+          "triggered": 7,
+          "excluded": 7,
+          "correct": 6,
+          "resolved_no_hint": 1
+        },
+        "hints": [
+          [
+            2,
+            "fetch"
+          ],
+          [
+            3,
+            "compute"
+          ],
+          [
+            4,
+            "dispatch"
+          ],
+          [
+            5,
+            "fetch"
+          ],
+          [
+            6,
+            "compute"
+          ],
+          [
+            7,
+            "dispatch"
+          ]
+        ],
+        "statuses": [
+          "sufficient",
+          "sufficient",
+          "corroborated",
+          "corroborated",
+          "corroborated",
+          "corroborated",
+          "corroborated",
+          "corroborated",
+          "incomplete",
+          "blocked"
+        ],
+        "observer_ms": [
+          231.64877599629108,
+          167.08299399761017,
+          166.11262600054033,
+          165.9430260042427,
+          165.82338500302285,
+          169.488502011518,
+          269.4574740016833
+        ],
+        "elapsed_ms": [
+          233.76353200001176,
+          168.692336010281,
+          167.8387499996461,
+          167.5130369985709,
+          167.53852700639982,
+          171.58352899423335,
+          349.6154559979914
+        ]
+      }
+    ],
+    "total": {
+      "queries": 34,
+      "skipped": 6,
+      "triggered": 14,
+      "excluded": 14,
+      "unresolved": 4,
+      "correct": 8,
+      "resolved_no_hint": 2
+    },
+    "median_observer_ms": 241.3539650005987,
+    "median_elapsed_ms": 245.2698400011286
+  },
+  "q34": {
+    "jobs": [
+      {
+        "counts": {
+          "queries": 7,
+          "skipped": 3,
+          "triggered": 7,
+          "excluded": 7,
+          "unresolved": 2,
+          "correct": 4,
+          "resolved_no_hint": 1
+        },
+        "hints": [
+          [
+            3,
+            "compute"
+          ],
+          [
+            4,
+            "dispatch"
+          ],
+          [
+            6,
+            "compute"
+          ],
+          [
+            7,
+            "dispatch"
+          ]
+        ],
+        "statuses": [
+          "sufficient",
+          "sufficient",
+          "conflicting",
+          "corroborated",
+          "corroborated",
+          "conflicting",
+          "corroborated",
+          "corroborated",
+          "inconclusive",
+          "no_actionable_gap"
+        ],
+        "observer_ms": [
+          142.63250499789137,
+          142.1704509994015,
+          142.24472199566662,
+          142.13757200923283,
+          142.22762199642602,
+          142.1485920000123,
+          142.17096200445667
+        ],
+        "elapsed_ms": [
+          148.95524400344584,
+          148.34177900047507,
+          148.03760599170346,
+          147.345580990077,
+          147.99966600548942,
+          148.1317569996463,
+          148.47297000233084
+        ]
+      },
+      {
+        "counts": {
+          "queries": 7,
+          "skipped": 3,
+          "triggered": 7,
+          "excluded": 7,
+          "correct": 6,
+          "resolved_no_hint": 1
+        },
+        "hints": [
+          [
+            2,
+            "fetch"
+          ],
+          [
+            3,
+            "compute"
+          ],
+          [
+            4,
+            "dispatch"
+          ],
+          [
+            5,
+            "fetch"
+          ],
+          [
+            6,
+            "compute"
+          ],
+          [
+            7,
+            "dispatch"
+          ]
+        ],
+        "statuses": [
+          "sufficient",
+          "sufficient",
+          "corroborated",
+          "corroborated",
+          "corroborated",
+          "corroborated",
+          "corroborated",
+          "corroborated",
+          "inconclusive",
+          "no_actionable_gap"
+        ],
+        "observer_ms": [
+          142.70895499794278,
+          142.1597310109064,
+          142.1564810007112,
+          142.16270099859685,
+          142.14369100227486,
+          142.17294099216815,
+          142.1682609943673
+        ],
+        "elapsed_ms": [
+          148.58788000128698,
+          148.13313601189293,
+          148.8658320013201,
+          147.9107649938669,
+          147.73464400786906,
+          147.92050399410073,
+          147.77661400148645
+        ]
+      }
+    ],
+    "total": {
+      "queries": 14,
+      "skipped": 6,
+      "triggered": 14,
+      "excluded": 14,
+      "unresolved": 2,
+      "correct": 10,
+      "resolved_no_hint": 2
+    },
+    "median_observer_ms": 142.1693559968844,
+    "median_elapsed_ms": 148.0846814956749
+  },
+  "q35": {
+    "jobs": [
+      {
+        "counts": {
+          "queries": 16,
+          "skipped": 3,
+          "triggered": 7,
+          "excluded": 7,
+          "correct": 6,
+          "resolved_no_hint": 1
+        },
+        "hints": [
+          [
+            2,
+            "fetch"
+          ],
+          [
+            3,
+            "compute"
+          ],
+          [
+            4,
+            "dispatch"
+          ],
+          [
+            5,
+            "fetch"
+          ],
+          [
+            6,
+            "compute"
+          ],
+          [
+            7,
+            "dispatch"
+          ]
+        ],
+        "statuses": [
+          "sufficient",
+          "sufficient",
+          "corroborated",
+          "corroborated",
+          "corroborated",
+          "corroborated",
+          "corroborated",
+          "corroborated",
+          "inconclusive",
+          "no_actionable_gap"
+        ],
+        "observer_ms": [
+          161.19124500255566,
+          146.9345270015765,
+          148.93156199832447,
+          199.8096689931117,
+          146.85911699780263,
+          148.13019700523,
+          299.4336869887775
+        ],
+        "elapsed_ms": [
+          162.7681279933313,
+          148.27681799943093,
+          150.7290260051377,
+          201.15119899855927,
+          148.30189700296614,
+          149.61305700126104,
+          301.4673129946459
+        ]
+      },
+      {
+        "counts": {
+          "queries": 16,
+          "skipped": 3,
+          "triggered": 7,
+          "excluded": 7,
+          "correct": 6,
+          "resolved_no_hint": 1
+        },
+        "hints": [
+          [
+            2,
+            "fetch"
+          ],
+          [
+            3,
+            "compute"
+          ],
+          [
+            4,
+            "dispatch"
+          ],
+          [
+            5,
+            "fetch"
+          ],
+          [
+            6,
+            "compute"
+          ],
+          [
+            7,
+            "dispatch"
+          ]
+        ],
+        "statuses": [
+          "sufficient",
+          "sufficient",
+          "corroborated",
+          "corroborated",
+          "corroborated",
+          "corroborated",
+          "corroborated",
+          "corroborated",
+          "inconclusive",
+          "blocked"
+        ],
+        "observer_ms": [
+          197.2112399962498,
+          167.59429400553927,
+          164.8815740045393,
+          164.73944300378207,
+          165.95537100511137,
+          164.98672500893008,
+          306.5057399944635
+        ],
+        "elapsed_ms": [
+          198.5393000068143,
+          168.8766240113182,
+          166.17235299781896,
+          166.1046530061867,
+          167.23085100238677,
+          166.22395400190726,
+          309.3245019990718
+        ]
+      }
+    ],
+    "total": {
+      "queries": 32,
+      "skipped": 6,
+      "triggered": 14,
+      "excluded": 14,
+      "correct": 12,
+      "resolved_no_hint": 2
+    },
+    "median_observer_ms": 164.93414950673468,
+    "median_elapsed_ms": 166.1981534998631
+  }
+}
