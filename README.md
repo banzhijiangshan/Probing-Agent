@@ -1,8 +1,8 @@
-# Probing-Agent · V6
+# Probing-Agent · V8
 
-用 `agent_research.v6.Investigator` 在时间、证据寿命和估算扰动预算内选择留存、即时查询或后续观测。查看 [V6 调查循环](agent_research/v6/__init__.py) 和 [闭环测试](agent_research/v6/test_closure.py)。
+以作业为单位跟踪工具可靠性，复用训练进程发布的阶段表。查看 [SQL 读取](agent_research/v8/sql.py) 和 [原生步时](agent_research/v8/native.py)。
 
-[Probing-New](https://github.com/banzhijiangshan/Probing-New) 负责采集和查询。独立入口 `python3 -m agent` 运行冻结的基础策略。研究版使用对应版本的 Python 模块，需按该版本的数据契约接入。本页快速开始命令克隆默认分支，复现此快照时请在克隆后执行 `git switch codex/v6`。
+[Probing-New](https://github.com/banzhijiangshan/Probing-New) 负责采集和查询。独立入口 `python3 -m agent` 运行冻结的基础策略。研究版使用对应版本的 Python 模块，需按该版本的数据契约接入。本页快速开始命令克隆默认分支，复现此快照时请在克隆后执行 `git switch codex/v8`。
 
 ## 快速开始
 
@@ -90,6 +90,7 @@ cat "$out/report.md"
 
 | 分支 | 入口 | 重点 |
 | --- | --- | --- |
+| [codex/v8](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/v8) | [V8](agent_research/v8/) | 在线可靠性跟踪、常驻 SQL 和跨窗口观测 |
 | [codex/v6](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/v6) | [V6](agent_research/v6/) | 带时限和扰动预算的主动调查、有限留存、后续复核 |
 | [codex/agent-next](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/agent-next) | [Agent Next 0.1.0](agent_next/) | 多时间尺度、间歇性卡顿、慢性显存增长与联合归因 |
 | [codex/baseline-1.2.2](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/baseline-1.2.2) | [Baseline 1.2.2](agent/) | 独立诊断、只读 MCP、服务端与回放评测 |
