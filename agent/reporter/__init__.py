@@ -18,6 +18,8 @@ def report(s):
             from .explain import explain
             lines.extend("- "+item for item in explain(s))
         lines+=["",r["advice"],"",dump(r)]
+    if "native" in s:
+        lines+=["","## Probing 补充证据（单独复核）",dump(s["native"])]
     if "analysis" in s:
         lines+=["","## 证据状态",dump(s["analysis"])]
     return "\n".join(lines)

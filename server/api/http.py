@@ -66,9 +66,14 @@ def dispatch(method,path,body):
             if mode not in ("baseline","rule") or set(body)-{"source","question","mode","budget"}:
                 raise ValueError("training accepts rule or baseline, question and budget")
             observer=Probing(os.environ["PROBING_MCP_URL"],int(os.getenv("AGENT_EXPECTED_RANKS",CONF["expected"])))
-            investigator=DiagnosisAgent(observer,model if mode=="baseline" else None)
-            s=investigator.diagnose(question=body.get("question","检查训练状态"),
-                                    budget=body.get("budget",6),stall=float(os.getenv("AGENT_STALL_SECONDS","30")))
+            options=dict(question=body.get("question","检查训练状态"),budget=body.get("budget",6),
+                         stall=float(os.getenv("AGENT_STALL_SECONDS","30")))
+            planner=model if mode=="baseline" else None
+            if os.getenv("AGENT_NATIVE")=="1":
+                from agent_research.v13.native import training
+                s=training(observer.url,observer.expected,model=planner,**options)
+            else:
+                s=DiagnosisAgent(observer,planner).diagnose(**options)
         else:
             s=create(**dict(dict(mode=mode,budget=CONF["default_budget"],seed=CONF["seed"]),**body))
         s["id"]=uuid.uuid4().hex

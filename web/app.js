@@ -40,6 +40,14 @@ function show(s){
     if(e.observation)a.append(node('pre',(e.observation.status||'已查询')+'   '+JSON.stringify(e.observation.data??e.observation.detail??e.observation)))
     a.append(detail(e));el.append(a)
   }
+  if(s.native){
+    const a=node('article',null,'event'),n=s.native
+    a.append(node('small','Probing 原生证据 · '+n.mcp_calls+' 次 MCP 工具调用'),
+      node('h3',(n.selected||'多时间尺度复核')+' · '+n.status),
+      node('p','补充线索单独展示，归因以核验结果为准。'),
+      ...(n.findings||[]).map(line=>node('p',line)),detail(n))
+    el.append(a)
+  }
   if(s.result){
     const a=node('article',null,'verdict'),r=s.result
     a.append(node('small','证据核验 · '+r.reason),node('h2',r.title),
