@@ -1,0 +1,58 @@
+{
+  "resident": {
+    "parity_rows": 240,
+    "parity_events": 16,
+    "outcomes": {
+      "single": 6,
+      "joint": 8,
+      "healthy": 1,
+      "conflict_rejected": 1
+    },
+    "reasons": [
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "quiet",
+      "unstable"
+    ]
+  },
+  "sql": {
+    "parity_rows": 240,
+    "parity_events": 16,
+    "outcomes": {
+      "single": 6,
+      "joint": 8,
+      "healthy": 1,
+      "conflict_rejected": 1
+    },
+    "reasons": [
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "quiet",
+      "unstable"
+    ]
+  }
+}

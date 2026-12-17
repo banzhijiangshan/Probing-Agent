@@ -1,8 +1,8 @@
-# Probing-Agent · V10.1
+# Probing-Agent · V11
 
-动作选择综合持续、随机、反转三类机制分数，在留存失败时按预算回退。查看[策略说明与对照](docs/V10-DECISIONS-AND-AUDIT.md)。用 `python3 -m runs.q25.replay` 复算 23,040 个模拟窗口。
+面向双 rank 作业，将一个参考段和最多 15 个已完成事件合为一次分布式查询。对缺失成员、过期、跨作业和受观测影响的数据拒绝归因。详见 [SQL 用法和开销实测](docs/V11-DISTRIBUTED-OVERHEAD.md) 与[训练侧表定义](examples/investigate_steps.py)。
 
-[Probing-New](https://github.com/banzhijiangshan/Probing-New) 负责采集和查询。独立入口 `python3 -m agent` 运行冻结的基础策略。研究版使用对应版本的 Python 模块，需按该版本的数据契约接入。本页快速开始命令克隆默认分支，复现此快照时请在克隆后执行 `git switch codex/v10.1`。
+[Probing-New](https://github.com/banzhijiangshan/Probing-New) 负责采集和查询。独立入口 `python3 -m agent` 运行冻结的基础策略。研究版使用对应版本的 Python 模块，需按该版本的数据契约接入。本页快速开始命令克隆默认分支，复现此快照时请在克隆后执行 `git switch codex/v11`。
 
 ## 快速开始
 
@@ -90,6 +90,7 @@ cat "$out/report.md"
 
 | 分支 | 入口 | 重点 |
 | --- | --- | --- |
+| [codex/v11](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/v11) | [V11](agent_research/v11/) | 合并分布式 SQL，复核已封存窗口，支持关闭常驻 VM 追踪 |
 | [codex/v10.1](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/v10.1) | [V10.1](agent_research/v10/) | 按机制不确定性规划首查、留存失败回退与可判定性审计 |
 | [codex/v9.2](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/v9.2) | [V9.2](agent_research/v92/) | 持续、随机和反转失效的估计，矛盾证据复核 |
 | [codex/v8](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/v8) | [V8](agent_research/v8/) | 在线可靠性跟踪、常驻 SQL 和跨窗口观测 |
