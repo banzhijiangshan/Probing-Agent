@@ -1,0 +1,16 @@
+{
+  "model": "Qwen3-1.7B",
+  "default_budget": 6,
+  "expected": 2,
+  "max_tokens": 32,
+  "timeout_s": 120,
+  "seed": 31415,
+  "max_budget": 7,
+  "captures": [
+    "observability-1797151225-523115",
+    "observability-1797151421-549693",
+    "observability-1797216953-122433"
+  ],
+  "live": "cpu",
+  "max_question": 320
+}

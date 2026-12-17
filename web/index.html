@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Probing · 调查工作台</title><link rel="stylesheet" href="/style.css">
+<header><b><span class="brand">⌁</span> Probing <small> / 调查工作台</small></b><span id="health">正在连接</span></header>
+<main><aside>
+<form id="form">
+<h2>新建调查</h2>
+<label>数据来源<select id="source"><option value="replay">训练回放</option><option value="live">实时通信计时</option><option value="training">实时多故障诊断</option></select></label>
+<div id="offline">
+<label>训练记录<select id="capture"></select></label>
+<label>观测条件<select id="profile"></select></label>
+<label>训练窗口<input id="trial" type="number" min="1" max="20" value="3"></label>
+</div>
+<p id="liveNote" hidden>实时查询 Probing MCP</p>
+<label>决策方式<select id="mode"><option value="baseline">Baseline · 分步取证</option><option value="letter">Qwen · 随机选项</option><option value="json">Qwen · JSON</option><option value="free">Qwen · 自由文本</option><option value="rule">规则对照</option></select></label>
+<div class="row"><label>预算<input id="budget" type="number" min="0" max="7" value="6" required></label><label>排列种子<input id="seed" type="number" min="0" max="2147483647" value="31415" required></label></div>
+<label>调查问题<textarea required id="question" maxlength="320" rows="2">为什么 AllReduce 耗时变长？</textarea></label>
+<div class="row"><button id="auto" class="primary">自主调查</button><button id="init">仅初始化</button></div>
+</form>
+<label>最近调查<select id="history"><option value="">从记录恢复</option></select></label>
+</aside>
+<section>
+<nav><button id="invest" class="selected">调查轨迹</button><button id="compare">评测报告</button><a href="/v1/openapi.json" target="_blank">API ↗</a></nav>
+<p role="status" id="notice"></p>
+<div id="panel">
+<article id="intro"><small>PROBING / INVESTIGATE</small><h1>从通信等待开始调查</h1><p>选择训练回放或实时数据。自主调查会逐轮查询，直到模型给出结论或暂不归因。也可以先初始化，再指定下一次查询。</p><div class="row" id="stages"><b>01 观察</b><b>02 查询</b><b>03 核验</b></div></article>
+<div id="result"></div>
+<div id="controls" hidden><div class="row"><button class="primary" id="next">模型走一步</button><button id="resume">继续到底</button><button id="cancel">结束会话</button></div>
+<div id="actions"></div></div>
+<div id="export" hidden><button id="md">导出 Markdown</button> <button id="json">轨迹 JSON</button></div>
+</div>
+<div id="metrics" hidden><label>已验收的评测<select id="bench"></select></label><article id="stats"></article></div>
+</section></main><script src="/app.js"></script></html>

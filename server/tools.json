@@ -1,0 +1,280 @@
+[
+ {
+  "name": "health",
+  "description": "检查服务就绪情况",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "catalog",
+  "description": "列出数据源、工具、成本与诊断选项",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "sessions",
+  "description": "列出最近的调查",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "benchmarks",
+  "description": "列出已验收评测",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "create",
+  "description": "建立只读调查，返回初始证据",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "source": {
+     "type": "string",
+     "enum": [
+      "live",
+      "replay",
+      "training"
+     ],
+     "description": "training 为完整多故障调查，仅接受 mode=rule 或 baseline、question 和 1 至 6 的 budget"
+    },
+    "mode": {
+     "type": "string",
+     "enum": [
+      "baseline",
+      "letter",
+      "json",
+      "free",
+      "rule"
+     ]
+    },
+    "capture": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 2
+    },
+    "profile": {
+     "type": "string",
+     "enum": [
+      "O00",
+      "O01",
+      "O02",
+      "O03",
+      "O04",
+      "O05",
+      "O06"
+     ]
+    },
+    "trial": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 20
+    },
+    "question": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 320
+    },
+    "budget": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 7
+    },
+    "seed": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 2147483647
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "investigate",
+  "description": "从初始证据自动调查至结束",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "source": {
+     "type": "string",
+     "enum": [
+      "live",
+      "replay",
+      "training"
+     ],
+     "description": "training 为完整多故障调查，仅接受 mode=rule 或 baseline、question 和 1 至 6 的 budget"
+    },
+    "mode": {
+     "type": "string",
+     "enum": [
+      "baseline",
+      "letter",
+      "json",
+      "free",
+      "rule"
+     ]
+    },
+    "capture": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 2
+    },
+    "profile": {
+     "type": "string",
+     "enum": [
+      "O00",
+      "O01",
+      "O02",
+      "O03",
+      "O04",
+      "O05",
+      "O06"
+     ]
+    },
+    "trial": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 20
+    },
+    "question": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 320
+    },
+    "budget": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 7
+    },
+    "seed": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 2147483647
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "get",
+  "description": "读取调查与证据",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-f0-9]{32}$"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "step",
+  "description": "追加一步，不指定动作时由模型选择",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-f0-9]{32}$"
+    },
+    "action": {
+     "type": "string",
+     "enum": [
+      "prep",
+      "wait",
+      "peer",
+      "phases",
+      "submit",
+      "sample",
+      "fetch",
+      "compute",
+      "dispatch",
+      "late0",
+      "late1",
+      "mixed",
+      "healthy",
+      "abstain"
+     ]
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "run",
+  "description": "继续运行到结束",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-f0-9]{32}$"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "cancel",
+  "description": "关闭未完成的调查",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-f0-9]{32}$"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "report",
+  "description": "导出调查报告",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-f0-9]{32}$"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "additionalProperties": false
+  }
+ }
+]

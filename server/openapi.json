@@ -1,0 +1,483 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Probing Investigator",
+  "version": "1.0"
+ },
+ "paths": {
+  "/v1/health": {
+   "get": {
+    "operationId": "health",
+    "summary": "检查服务就绪情况",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "404": {
+      "description": "Not found"
+     },
+     "409": {
+      "description": "Busy"
+     },
+     "503": {
+      "description": "Unavailable"
+     }
+    }
+   }
+  },
+  "/v1/catalog": {
+   "get": {
+    "operationId": "catalog",
+    "summary": "列出数据源、工具、成本与诊断选项",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "404": {
+      "description": "Not found"
+     },
+     "409": {
+      "description": "Busy"
+     },
+     "503": {
+      "description": "Unavailable"
+     }
+    }
+   }
+  },
+  "/v1/sessions": {
+   "get": {
+    "operationId": "sessions",
+    "summary": "列出最近的调查",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "404": {
+      "description": "Not found"
+     },
+     "409": {
+      "description": "Busy"
+     },
+     "503": {
+      "description": "Unavailable"
+     }
+    }
+   },
+   "post": {
+    "operationId": "create",
+    "summary": "建立只读调查，返回初始证据",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "404": {
+      "description": "Not found"
+     },
+     "409": {
+      "description": "Busy"
+     },
+     "503": {
+      "description": "Unavailable"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "source": {
+          "type": "string",
+          "enum": [
+           "live",
+           "replay",
+           "training"
+          ],
+          "description": "training 为完整多故障调查，仅接受 mode=rule 或 baseline、question 和 1 至 6 的 budget"
+         },
+         "mode": {
+          "type": "string",
+          "enum": [
+           "baseline",
+           "letter",
+           "json",
+           "free",
+           "rule"
+          ]
+         },
+         "capture": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+         },
+         "profile": {
+          "type": "string",
+          "enum": [
+           "O00",
+           "O01",
+           "O02",
+           "O03",
+           "O04",
+           "O05",
+           "O06"
+          ]
+         },
+         "trial": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+         },
+         "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 320
+         },
+         "budget": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+         },
+         "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+         }
+        },
+        "required": [],
+        "additionalProperties": false
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/benchmarks": {
+   "get": {
+    "operationId": "benchmarks",
+    "summary": "列出已验收评测",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "404": {
+      "description": "Not found"
+     },
+     "409": {
+      "description": "Busy"
+     },
+     "503": {
+      "description": "Unavailable"
+     }
+    }
+   }
+  },
+  "/v1/benchmarks/{run}": {
+   "get": {
+    "operationId": "metrics",
+    "summary": "metrics",
+    "parameters": [
+     {
+      "name": "run",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "404": {
+      "description": "Not found"
+     },
+     "409": {
+      "description": "Busy"
+     },
+     "503": {
+      "description": "Unavailable"
+     }
+    }
+   }
+  },
+  "/v1/sessions/{id}": {
+   "get": {
+    "operationId": "get",
+    "summary": "读取调查与证据",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[a-f0-9]{32}$"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "404": {
+      "description": "Not found"
+     },
+     "409": {
+      "description": "Busy"
+     },
+     "503": {
+      "description": "Unavailable"
+     }
+    }
+   }
+  },
+  "/v1/sessions/{id}/report": {
+   "get": {
+    "operationId": "report",
+    "summary": "导出调查报告",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[a-f0-9]{32}$"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "404": {
+      "description": "Not found"
+     },
+     "409": {
+      "description": "Busy"
+     },
+     "503": {
+      "description": "Unavailable"
+     }
+    }
+   }
+  },
+  "/v1/sessions/{id}/step": {
+   "post": {
+    "operationId": "step",
+    "summary": "追加一步，不指定动作时由模型选择",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[a-f0-9]{32}$"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "404": {
+      "description": "Not found"
+     },
+     "409": {
+      "description": "Busy"
+     },
+     "503": {
+      "description": "Unavailable"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "action": {
+          "type": "string",
+          "enum": [
+           "prep",
+           "wait",
+           "peer",
+           "phases",
+           "submit",
+           "sample",
+           "fetch",
+           "compute",
+           "dispatch",
+           "late0",
+           "late1",
+           "mixed",
+           "healthy",
+           "abstain"
+          ]
+         }
+        },
+        "required": [],
+        "additionalProperties": false
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/sessions/{id}/run": {
+   "post": {
+    "operationId": "run",
+    "summary": "继续运行到结束",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[a-f0-9]{32}$"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "404": {
+      "description": "Not found"
+     },
+     "409": {
+      "description": "Busy"
+     },
+     "503": {
+      "description": "Unavailable"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/sessions/{id}/cancel": {
+   "post": {
+    "operationId": "cancel",
+    "summary": "关闭未完成的调查",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[a-f0-9]{32}$"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "404": {
+      "description": "Not found"
+     },
+     "409": {
+      "description": "Busy"
+     },
+     "503": {
+      "description": "Unavailable"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/openapi.json": {
+   "get": {
+    "operationId": "openapi",
+    "summary": "openapi",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "404": {
+      "description": "Not found"
+     },
+     "409": {
+      "description": "Busy"
+     },
+     "503": {
+      "description": "Unavailable"
+     }
+    }
+   }
+  }
+ }
+}

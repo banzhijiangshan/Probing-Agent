@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "probing-agent": {
+      "command": "bash",
+      "args": [
+        "-lc",
+        "cd \"/absolute/path/to/Probing-Agent\" && exec python3 -m server mcp"
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "expected": 2,
+  "timeout_s": 15,
+  "max_tokens": 32,
+  "seed": 31415,
+  "max_budget": 7,
+  "default_budget": 6,
+  "max_question": 320,
+  "heartbeat_s": 30,
+  "window_s": 45
+}

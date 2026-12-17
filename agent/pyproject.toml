@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "probing-investigator"
+version = "1.2.2"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+probing-investigate = "agent.main:main"
+
+[tool.setuptools]
+package-dir = {agent = "."}
+packages = ["agent", "agent.config", "agent.core", "agent.memory", "agent.models", "agent.planner", "agent.reasoning", "agent.remediation", "agent.reporter", "agent.skills", "agent.tools", "agent.verifier"]
+
+[tool.setuptools.package-data]
+agent = ["config/*.json", "prompts/*.txt"]
