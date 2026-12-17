@@ -1,8 +1,20 @@
 # Probing-Agent · 分布式训练自主调查
 
-**当前研究版本 V12** · [固定 Baseline 1.2.2](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/baseline-1.2.2) · [V11 快照](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/v11) · [采集端 Probing-New](https://github.com/banzhijiangshan/Probing-New)
+**当前研究版本 V13** · [采样与原生接口](docs/V13-NATIVE.md) · [V12 快照](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/v12) · [固定 Baseline 1.2.2](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/baseline-1.2.2) · [V11 快照](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/v11) · [采集端 Probing-New](https://github.com/banzhijiangshan/Probing-New)
 
 训练慢了，AllReduce 等待最久的进程可能只是最早到达的进程。这个 Agent 使用 Probing 的分布式 SQL 对齐各 rank 的训练过程，判断谁晚到、慢在哪个阶段、还缺什么证据，以及何时应该停止。证据不足时，可以只定位到 rank，或保留未决结果。
+
+## 直接使用 Probing 的原生观测
+
+V13 按实际注册的表选择固定 SQL 和已安装技能。只读诊断可以直接连接 MCP，支持查看逐 rank 采样开销。先在仓库根目录运行以下命令，将 `--expected` 改为调度器的实际进程数。
+
+```bash
+export PROBING_MCP_URL=http://127.0.0.1:18216/mcp
+python3 -m agent_research.v13 --url "$PROBING_MCP_URL" --expected 2 --catalog
+python3 -m agent_research.v13 --url "$PROBING_MCP_URL" --expected 2 --question '采样开销'
+```
+
+服务启动前设置 `AGENT_NATIVE=1` 可在 Web 训练诊断中查看原生证据。调整采样需要训练端单独授权，默认关闭。已有证据不足时，Agent 先测量每个 rank 的开销，再决定是否临时调整步采样率和层采样率。执行后核对两个 rank 的真实采样与恢复状态。详见[全部接口、预算与测试边界](docs/V13-NATIVE.md)和[可运行双卡示例](examples/ascend/adaptive.py)。
 
 ## 三种证据，三种结论
 
@@ -30,10 +42,11 @@ python3 -m examples.decisions
 | 慢性、间歇性和多故障 | `python3 -m agent_next` | 多时间尺度调查，复用冻结版，支持正常参考与历史窗口 |
 | 自主决定调查顺序 | [V10.1 Investigator](agent_research/v10/branch.py) | 每个作业独立保存路径历史和预算 |
 | 一次读取多段已完成观测 | [V11 review](agent_research/v11/review.py) | 单次分布式 SQL，最多 16 段，含可信参考段 |
+| 原生观测与按开销调采样 | [V13](agent_research/v13/) | 只读 MCP 直连，训练侧 `Worker` 可选 |
 | 需要时短时取栈 | [V12 OnDemand](agent_research/v12/__init__.py) | 在 V11 复核或 V10.1 在线决策后按条件申请训练侧 Gate |
 | 交互调查、会话 API、外部智能体接入 | `python3 -m server serve` 和 `python3 -m server mcp` | 复用基础调查逻辑，可选模型服务，支持在线与回放 |
 
-`main` 同时保留上述入口。**默认 CLI 和 Web 使用基础调查逻辑，V12 通过 Python API 显式接入。** 研究版阶段归因针对同一主机、两个同步 rank，通用诊断覆盖更广。权重、Benchmark 和 Web 都不是独立 Agent 连接 Probing 的前置条件。
+`main` 同时保留上述入口。**默认 CLI 和 Web 使用基础调查逻辑，V12 栈采集和 V13 调采样通过 Python API 显式接入。** 研究版阶段归因针对同一主机、两个同步 rank，通用诊断覆盖更广。权重、Benchmark 和 Web 都不是独立 Agent 连接 Probing 的前置条件。
 
 ## 研究问题与实现
 
@@ -171,7 +184,8 @@ cat "$out/report.md"
 
 | 分支 | 入口 | 重点 |
 | --- | --- | --- |
-| [main](https://github.com/banzhijiangshan/Probing-Agent/tree/main) | [V12](agent_research/v12/) | 证据不足时限时补采 Python 栈，隔离观测影响 |
+| [main](https://github.com/banzhijiangshan/Probing-Agent/tree/main) | [V13](agent_research/v13/) | 原生能力发现、开销实测与受限采样窗口 |
+| [codex/v12](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/v12) | [V12](agent_research/v12/) | 证据不足时限时补采 Python 栈，隔离观测影响 |
 | [codex/v11](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/v11) | [V11](agent_research/v11/) | 合并分布式 SQL，复核已封存窗口，支持关闭常驻 VM 追踪 |
 | [codex/v10.1](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/v10.1) | [V10.1](agent_research/v10/) | 按机制不确定性规划首查、留存失败回退与可判定性审计 |
 | [codex/v9.2](https://github.com/banzhijiangshan/Probing-Agent/tree/codex/v9.2) | [V9.2](agent_research/v92/) | 持续、随机和反转失效的估计，矛盾证据复核 |
